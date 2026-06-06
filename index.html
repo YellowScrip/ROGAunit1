@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 1 · Welcome to Debate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1f2a44;--ink-soft:#5a6789;--paper:#fff7ee;--card:#fff;--coral:#ff6b5e;--coral-d:#e0473b;--teal:#1fb9a6;--teal-d:#149384;
+--sun:#ffc94d;--sun-d:#e8a91f;--grape:#7c6bff;--grape-d:#5a4bd6;--lock:#cfd6e6;--lock-d:#aeb7cd;--line:#ece3d6;--good:#2bbf6a;--good-d:#1d9a52;--bad:#ff5470;--bad-d:#e23a57;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:'Nunito',sans-serif;color:var(--ink);min-height:100vh;overflow-x:hidden;background:
+ radial-gradient(circle at 12% 0%,#ffe6c2 0,transparent 38%),radial-gradient(circle at 88% 4%,#c9f3ec 0,transparent 34%),
+ radial-gradient(circle at 50% 120%,#ffd9d4 0,transparent 50%),#fdeede;background-attachment:fixed}
+.app{min-height:100vh;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(255,247,238,.92);backdrop-filter:blur(10px);border-bottom:2px solid var(--line)}
+.bar{max-width:1020px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:11px 22px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-family:'Fredoka';font-weight:700;font-size:20px;color:var(--coral-d)}
+.brand .logo{width:34px;height:34px;border-radius:11px;background:var(--coral);display:grid;place-items:center;font-size:18px;box-shadow:0 4px 0 var(--coral-d);animation:bob 2.6s ease-in-out infinite}
+.unit-name{font-family:'Fredoka';font-weight:600;font-size:14px;color:var(--ink-soft)}
+.spacer{flex:1}
+.hud{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pill{display:flex;align-items:center;gap:4px;font-family:'Fredoka';font-weight:600;font-size:15px;padding:5px 11px;border-radius:30px;background:#fff;border:2px solid var(--line)}
+.pill.bumpx{animation:bumpx .4s} @keyframes bumpx{0%,100%{transform:scale(1)}40%{transform:scale(1.22)}}
+.pill.fire{color:var(--coral-d)}.pill.gem{color:var(--teal-d)}.pill.heart{color:var(--bad-d)}.pill.prog{color:var(--grape-d)}
+.iconbtn{width:36px;height:36px;border-radius:30px;border:2px solid var(--line);background:#fff;cursor:pointer;font-size:16px}
+.lang{display:flex;background:#fff;border:2px solid var(--line);border-radius:30px;overflow:hidden}
+.lang button{font-family:'Fredoka';font-weight:600;font-size:14px;border:none;background:none;cursor:pointer;padding:6px 12px;color:var(--ink-soft)}
+.lang button.on{background:var(--teal);color:#fff}
+.main{flex:1}.wrap{max-width:600px;margin:0 auto;padding:14px 22px 80px}
+.btn{font-family:'Fredoka';font-weight:600;border:none;cursor:pointer;color:#fff;border-radius:18px;padding:15px;font-size:18px;width:100%;transition:transform .05s,box-shadow .05s,filter .15s;letter-spacing:.5px;position:relative;overflow:hidden}
+.btn:active{transform:translateY(4px)}.btn:hover{filter:brightness(1.05)}
+.btn-coral{background:var(--coral);box-shadow:0 8px 0 var(--coral-d)}.btn-coral:active{box-shadow:0 4px 0 var(--coral-d)}
+.btn-teal{background:var(--teal);box-shadow:0 8px 0 var(--teal-d)}.btn-teal:active{box-shadow:0 4px 0 var(--teal-d)}
+.btn-grape{background:var(--grape);box-shadow:0 8px 0 var(--grape-d)}.btn-grape:active{box-shadow:0 4px 0 var(--grape-d)}
+.btn:disabled{filter:grayscale(.5);opacity:.6;cursor:default}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:rip .55s ease-out;pointer-events:none}
+@keyframes rip{to{transform:scale(2.6);opacity:0}}
+.reveal{opacity:0;transform:translateY(14px)}.reveal.in{animation:reveal .5s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes reveal{to{opacity:1;transform:none}}
+/* 单元简介 */
+.intro{background:linear-gradient(135deg,#7c6bff,#9d5bff);color:#fff;border-radius:22px;padding:18px 20px;margin:10px 0 6px;box-shadow:0 8px 0 #4a3bbf;position:relative;overflow:hidden}
+.intro:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.25) 50%,transparent 70%);transform:translateX(-120%);animation:shine 5s ease-in-out infinite}
+@keyframes shine{0%,60%{transform:translateX(-120%)}80%,100%{transform:translateX(120%)}}
+.intro h2{font-family:'Fredoka';font-weight:700;font-size:21px}.intro p{font-weight:700;font-size:13px;opacity:.92;margin-top:2px}
+.obj{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.obj span{background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.4);border-radius:30px;padding:5px 11px;font-size:12px;font-weight:800}
+/* 阶段横幅 */
+.banner{display:flex;align-items:center;gap:10px;margin:28px 0 2px;padding:11px 18px;border-radius:16px;color:#fff;font-family:'Fredoka';font-weight:600;box-shadow:0 5px 0 rgba(0,0,0,.12);position:relative;overflow:hidden}
+.banner:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.3) 50%,transparent 70%);transform:translateX(-120%);animation:shine 4.5s ease-in-out infinite}
+.banner .n{font-size:12px;opacity:.9;font-weight:500}.banner h3{font-size:16px}
+.w1{background:linear-gradient(120deg,#ff8a5b,#ff5e7e)}.w2{background:linear-gradient(120deg,#23c4ff,#1fb9a6)}.w3{background:linear-gradient(120deg,#7c6bff,#9d5bff)}.w4{background:linear-gradient(120deg,#ffb43d,#ff7a45)}.w5{background:linear-gradient(120deg,#2bbf8e,#1aa3b8)}
+/* 路径 */
+.path{padding:10px 0}.node-row{display:flex;flex-direction:column;align-items:center;margin:6px 0}
+.node{border:none;cursor:pointer;position:relative;background:none}
+.node .top{width:78px;height:68px;border-radius:50%;display:grid;place-items:center;font-size:31px;transition:transform .12s}
+.node:hover .top{transform:translateY(-3px) scale(1.04)}.node.lock:hover .top{transform:none}
+.node.done .top{background:var(--sun);box-shadow:0 7px 0 var(--sun-d)}
+.node.curr .top{background:var(--coral);box-shadow:0 7px 0 var(--coral-d);animation:bob 1.4s ease-in-out infinite}
+.node.lock .top{background:var(--lock);box-shadow:0 7px 0 var(--lock-d);cursor:default}
+.node.boss .top{border:3px dashed rgba(255,255,255,.85);font-size:34px;width:88px;height:78px}
+.node.curr:after{content:attr(data-start);position:absolute;top:-24px;left:50%;transform:translateX(-50%);background:#fff;color:var(--coral-d);font-family:'Fredoka';font-weight:600;font-size:12px;padding:3px 11px;border-radius:20px;border:2px solid var(--coral);box-shadow:0 3px 0 var(--coral);white-space:nowrap}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.stars{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:-2px}
+.node.justpop .top{animation:pop .5s}@keyframes pop{0%{transform:scale(.6)}55%{transform:scale(1.18)}100%{transform:scale(1)}}
+.cap{margin-top:8px;text-align:center}.cap b{font-family:'Fredoka';font-weight:600;font-size:13px;display:block}
+.mode{font-size:10px;font-weight:800;padding:2px 8px;border-radius:20px;display:inline-block;margin-top:2px}
+.mode.pre{background:#eafbf7;color:var(--teal-d)}.mode.in{background:#fff1ef;color:var(--coral-d)}.mode.post{background:#efebff;color:var(--grape-d)}
+/* 关卡整页 */
+.page{position:fixed;inset:0;z-index:60;background:var(--paper);display:none;flex-direction:column;transform:translateX(100%);transition:transform .32s cubic-bezier(.4,0,.2,1)}
+.page.show{display:flex;transform:none}
+.lbar{max-width:720px;width:100%;margin:0 auto;display:flex;align-items:center;gap:14px;padding:18px 22px 12px}
+.back{font-size:24px;color:var(--ink-soft);background:#fff;border:2px solid var(--line);width:42px;height:42px;border-radius:14px;cursor:pointer;font-weight:900;flex-shrink:0;line-height:1}
+.pbar{flex:1;height:16px;background:#eaddcb;border-radius:20px;overflow:hidden}
+.pbar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),#3fe0c8);border-radius:20px;transition:width .4s;box-shadow:inset 0 4px 0 rgba(255,255,255,.4)}
+.lheart{font-family:'Fredoka';color:var(--bad-d);font-weight:600;font-size:17px}.lheart.lose{animation:bumpx .4s}
+.qbody{flex:1;overflow-y:auto;max-width:600px;width:100%;margin:0 auto;padding:8px 22px 140px;position:relative}
+.qtag{display:inline-block;font-family:'Fredoka';font-weight:600;font-size:12px;color:var(--grape-d);background:#efebff;padding:4px 12px;border-radius:20px;margin-bottom:12px}
+.qtitle{font-family:'Fredoka';font-weight:600;font-size:23px;line-height:1.3;margin-bottom:6px}
+.qsub{color:var(--ink-soft);font-weight:700;font-size:14px;margin-bottom:18px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:15px;margin-bottom:11px;cursor:pointer;font-weight:700;font-size:15px;line-height:1.4;transition:.12s}
+.opt:hover{transform:translateX(3px)}.opt:active{transform:translateY(2px)}
+.opt .k{width:28px;height:28px;flex-shrink:0;border-radius:9px;border:2px solid var(--line);display:grid;place-items:center;font-family:'Fredoka';font-weight:600;color:var(--ink-soft);font-size:14px}
+.opt.sel{border-color:var(--teal);background:#eafbf7}.opt.sel .k{border-color:var(--teal);background:var(--teal);color:#fff}
+.opt.ok{border-color:var(--good);background:#e9faf0;animation:okpop .4s}.opt.ok .k{border-color:var(--good);background:var(--good);color:#fff}
+.opt.no{border-color:var(--bad);background:#fdeef1;animation:shake .4s}.opt.no .k{border-color:var(--bad);background:var(--bad);color:#fff}
+@keyframes okpop{0%{transform:scale(1)}40%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+/* 分拣桶 */
+.buckets{display:flex;gap:10px;margin-bottom:14px}
+.bucket{flex:1;background:#fffdf8;border:2px dashed var(--lock-d);border-radius:16px;padding:10px;min-height:120px}
+.bucket.b0{border-color:#9fd9c9}.bucket.b1{border-color:#f3b6c2}.bucket.b2{border-color:#bcc7f0}
+.bucket .bh{font-family:'Fredoka';font-weight:600;font-size:14px;text-align:center;margin-bottom:8px;padding:5px;border-radius:10px}
+.bucket.b0 .bh{background:#e9faf0;color:var(--good-d)}.bucket.b1 .bh{background:#fdeef1;color:var(--bad-d)}.bucket.b2 .bh{background:#eef1ff;color:var(--grape-d)}
+.bucket .drop{font-family:'Nunito';font-weight:800;font-size:13px;background:#fff;border:2px solid var(--line);border-radius:11px;padding:8px 10px;margin-bottom:7px;cursor:pointer;line-height:1.3;animation:pop .35s}
+.cards{display:flex;flex-direction:column;gap:9px}
+.scard{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;padding:13px;font-weight:800;font-size:14px;line-height:1.35;cursor:pointer;transition:.12s}
+.scard:hover{transform:translateY(-2px)}.scard.used{display:none}
+.scard .pickhint{margin-left:auto;font-size:11px;color:var(--ink-soft);font-weight:800;white-space:nowrap}
+/* 多选 */
+.opt.multi.sel{border-color:var(--grape);background:#f1eeff}.opt.multi.sel .k{border-color:var(--grape);background:var(--grape);color:#fff}
+.selcount{font-family:'Fredoka';font-weight:600;font-size:13px;color:var(--ink-soft);margin-bottom:10px}
+/* 配对 */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mcol{display:flex;flex-direction:column;gap:10px}
+.mitem{background:#fff;border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;padding:13px;font-weight:800;font-size:14px;cursor:pointer;transition:.12s;line-height:1.35}
+.mitem:hover{transform:translateY(-2px)}.mitem.sel{border-color:var(--grape);background:#f1eeff}
+.mitem.done{border-color:var(--good);background:#e9faf0;color:var(--good-d);pointer-events:none;opacity:.85}.mitem.bad{animation:shake .4s}
+/* 排序/Why链 */
+.builder{min-height:110px;border:2px dashed var(--lock-d);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;background:#fffdf8;margin-bottom:8px}
+.builder.empty{align-items:center;justify-content:center}.builder.empty:before{content:attr(data-ph);color:var(--lock-d);font-weight:700;font-size:13px;text-align:center}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font-family:'Nunito';font-weight:800;font-size:14px;background:#fff;border:2px solid var(--line);border-bottom-width:4px;border-radius:13px;padding:10px 13px;cursor:pointer;transition:.1s;text-align:left;line-height:1.3}
+.chip:hover{transform:translateY(-2px)}.chip:active{transform:translateY(2px)}.chip.used{opacity:.2;pointer-events:none}
+.chip .role{display:block;font-family:'Fredoka';font-weight:600;font-size:10px;color:var(--grape-d);margin-bottom:1px}.chip.slot{background:#eef7ff;border-color:#bcdcff}
+/* 录音 */
+.rec{text-align:center;padding:6px 0}
+.topic{background:linear-gradient(135deg,#fff4d6,#ffe2b0);border:2px solid var(--sun-d);border-radius:20px;padding:18px;font-family:'Fredoka';font-weight:600;font-size:18px;line-height:1.4}
+.topic small{display:block;font-family:'Nunito';font-weight:800;color:var(--sun-d);font-size:12px;margin-bottom:6px;letter-spacing:1px}
+.rubric{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.rubric span{background:#fff;border:2px solid var(--line);border-radius:30px;padding:5px 11px;font-size:11.5px;font-weight:800;color:var(--ink-soft)}
+.mic{width:96px;height:96px;border-radius:50%;border:none;margin:20px auto 8px;display:grid;place-items:center;font-size:40px;background:var(--coral);color:#fff;cursor:pointer;box-shadow:0 8px 0 var(--coral-d)}
+.mic:active{transform:translateY(4px);box-shadow:0 4px 0 var(--coral-d)}
+.mic.live{background:var(--bad);box-shadow:0 8px 0 var(--bad-d);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 8px 0 var(--bad-d),0 0 0 0 rgba(255,84,112,.5)}50%{box-shadow:0 8px 0 var(--bad-d),0 0 0 18px rgba(255,84,112,0)}}
+.timer{font-family:'Fredoka';font-weight:600;font-size:30px}.rec-hint{color:var(--ink-soft);font-weight:700;font-size:13px;margin-top:4px}
+/* 绕口令道场 */
+.tw{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 16px;font-family:'Fredoka';font-weight:600;font-size:17px;line-height:1.5;margin-bottom:8px}
+.tw small{font-family:'Nunito';font-weight:800;color:var(--grape-d);font-size:11px;letter-spacing:1px;display:block;margin-bottom:4px}
+.belts{display:flex;gap:10px;margin-top:8px}
+.belt{flex:1;background:#fff;border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:12px 8px;text-align:center;cursor:pointer;transition:.12s}
+.belt:hover{transform:translateY(-2px)}.belt .bi{font-size:26px}.belt .bn{font-family:'Fredoka';font-weight:600;font-size:13px;margin-top:2px}
+.belt.rec{border-color:var(--bad);animation:pulse 1s infinite}
+.belt.done{border-color:var(--good);background:#e9faf0}
+.belt .meter{height:8px;background:#eee0cd;border-radius:10px;overflow:hidden;margin-top:7px}.belt .meter>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),#3fe0c8);transition:width .8s}
+.belt .sc{font-family:'Fredoka';font-weight:600;font-size:12px;color:var(--good-d);margin-top:3px;height:14px}
+/* 角色卡 */
+.chars{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.char{background:#fff;border:2px solid var(--line);border-bottom-width:4px;border-radius:18px;padding:14px;cursor:pointer;transition:.12s;text-align:center}
+.char:hover{transform:translateY(-3px)}.char.sel{border-color:var(--coral);background:#fff1ef}
+.char .ci{font-size:38px}.char .cn{font-family:'Fredoka';font-weight:600;font-size:15px;margin:3px 0}.char .cs{font-size:11.5px;font-weight:700;color:var(--ink-soft);line-height:1.3}
+.scaffold{background:#eef7ff;border:2px solid #bcdcff;border-radius:14px;padding:11px 14px;font-weight:800;font-size:13px;color:var(--grape-d);margin-bottom:14px;line-height:1.4}
+/* 作业卡 */
+.hwcard{background:linear-gradient(135deg,#fff4d6,#ffe2b0);border:2px solid var(--sun-d);border-radius:20px;padding:18px;margin-bottom:14px}
+.hwcard .due{display:inline-block;background:var(--bad);color:#fff;font-family:'Fredoka';font-weight:600;font-size:12px;padding:3px 11px;border-radius:20px;margin-bottom:8px}
+.hwcard h4{font-family:'Fredoka';font-weight:600;font-size:17px;margin-bottom:4px}.hwcard p{font-weight:700;font-size:13.5px;color:#7a5a10;line-height:1.45}
+/* 底栏 / 反馈 / 完成 */
+.lfoot{position:fixed;left:0;right:0;bottom:0;background:rgba(255,247,238,.96);border-top:2px solid var(--line);z-index:2}.lfoot .inner{max-width:600px;margin:0 auto;padding:14px 22px}
+.feedback{position:fixed;left:0;right:0;bottom:0;transform:translateY(110%);transition:transform .3s;z-index:4}.feedback .inner{max-width:600px;margin:0 auto;padding:18px 22px 22px}
+.feedback.show{transform:none}.feedback.good{background:#e9faf0;border-top:3px solid var(--good)}.feedback.bad{background:#fdeef1;border-top:3px solid var(--bad)}
+.fb-head{display:flex;align-items:center;gap:10px;font-family:'Fredoka';font-weight:600;font-size:21px;margin-bottom:4px}
+.feedback.good .fb-head{color:var(--good-d)}.feedback.bad .fb-head{color:var(--bad-d)}
+.fb-msg{font-weight:700;font-size:14px;color:var(--ink-soft);margin-bottom:12px;line-height:1.45}
+#donePage{align-items:center;justify-content:center;text-align:center;padding:30px;background:radial-gradient(circle at 50% 28%,#fff3d6 0,transparent 60%),var(--paper)}
+#donePage .em{font-size:60px;animation:pop .6s}#donePage h2{font-family:'Fredoka';font-weight:700;font-size:28px;margin:12px 0 4px}
+.cv{width:100%;max-width:320px;margin:14px 0 2px}.cv .cvl{font-family:'Fredoka';font-weight:600;font-size:14px;color:var(--coral-d);margin-bottom:5px}
+.cv .cvbar{height:22px;background:#eee0cd;border-radius:20px;overflow:hidden;border:2px solid var(--sun-d)}
+.cv .cvbar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff8a5b,#ff5e7e,#ffc94d);transition:width 1.2s cubic-bezier(.2,.8,.3,1)}
+.cv .cvmsg{font-weight:800;font-size:13px;color:var(--ink-soft);margin-top:6px}
+.rewards{display:flex;gap:12px;margin:16px 0 6px}.reward{background:#fff;border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:12px 18px;min-width:92px}
+.reward .ico{font-size:22px}.reward b{font-family:'Fredoka';font-size:21px;display:block;margin-top:2px}.reward span{font-size:11px;font-weight:800;color:var(--ink-soft);letter-spacing:1px}
+.stamp{display:inline-block;font-family:'Fredoka';font-weight:700;color:var(--grape-d);border:2px dashed var(--grape);border-radius:14px;padding:6px 14px;margin-top:10px;transform:rotate(-4deg)}
+.confetti{position:fixed;width:10px;height:14px;top:-20px;border-radius:2px;animation:fall linear forwards;z-index:120;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.85}}
+.spark{position:absolute;font-size:18px;pointer-events:none;animation:sparkup .8s ease-out forwards;z-index:5}
+@keyframes sparkup{0%{transform:translateY(0) scale(.4);opacity:0}30%{opacity:1}100%{transform:translateY(-46px) scale(1.1);opacity:0}}
+#toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,160%);background:#2a2140;color:#fff;padding:13px 20px;border-radius:14px;font-weight:800;font-size:13.5px;text-align:center;transition:.3s;z-index:200;max-width:90vw;line-height:1.4}
+#toast.show{transform:translate(-50%,0)}
+@media(max-width:560px){.unit-name{display:none}.brand .name{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="topbar"><div class="bar">
+   <div class="brand"><div class="logo">🎤</div><span class="name">Speak Up!</span><span class="unit-name" data-i18n="unitName">· Unit 1: Welcome to Debate</span></div>
+   <div class="spacer"></div>
+   <div class="hud">
+     <div class="pill fire" id="pStreak">🔥<span id="hStreak">4</span></div>
+     <div class="pill gem">💎<span id="hGem">120</span></div>
+     <div class="pill heart">❤️<span id="hHeart">5</span></div>
+     <div class="pill prog">🏁<span id="hProg">0/10</span></div>
+     <button class="iconbtn" id="muteBtn" onclick="toggleMute()">🔊</button>
+     <div class="lang"><button id="langZh" class="on" onclick="setLang('zh')">中</button><button id="langEn" onclick="setLang('en')">EN</button></div>
+   </div>
+ </div></header>
+
+ <main class="main"><div class="wrap">
+   <div class="intro">
+     <h2 data-i18n="introTitle">Unit 1 · 走进辩论</h2>
+     <p data-i18n="introSub">90 分钟现场课 → 10 关闯关。课前预习、课中伴随、课后巩固。</p>
+     <div class="obj" id="obj"></div>
+   </div>
+   <div id="map"></div>
+ </div></main>
+
+ <!-- 关卡整页 -->
+ <section class="page" id="lessonPage">
+   <div class="lbar"><button class="back" onclick="quitLesson()">←</button><div class="pbar"><i id="lpbar"></i></div><div class="lheart" id="lheartBox">❤️ <span id="lHeart">5</span></div></div>
+   <div class="qbody" id="qbody"></div>
+   <div class="lfoot" id="lfoot"><div class="inner"><button class="btn btn-teal" id="checkBtn" onclick="checkAnswer()" disabled>检查</button></div></div>
+   <div class="feedback" id="feedback"><div class="inner"><div class="fb-head" id="fbHead"></div><div class="fb-msg" id="fbMsg"></div><button class="btn" id="fbBtn" onclick="afterFeedback()"></button></div></div>
+ </section>
+
+ <!-- 完成整页 -->
+ <section class="page" id="donePage">
+   <div class="em" id="doneEm">🎉</div><h2 id="doneTitle">这一关完成！</h2>
+   <p style="color:var(--ink-soft);font-weight:800" id="doneSub"></p>
+   <div class="cv" id="cv" style="display:none"><div class="cvl" id="cvl">说服力 Convince-o-meter</div><div class="cvbar"><i id="cvFill"></i></div><div class="cvmsg" id="cvMsg"></div></div>
+   <div id="stampBox"></div>
+   <div class="rewards"><div class="reward"><div class="ico">⭐</div><b id="rwXp">+0</b><span data-i18n="rwXp">经验值</span></div><div class="reward"><div class="ico">💎</div><b id="rwGem">+0</b><span data-i18n="rwGem">宝石</span></div></div>
+   <div style="width:100%;max-width:300px;margin-top:16px"><button class="btn btn-coral" onclick="finishDone()" id="doneBtn">继续闯关 →</button></div>
+ </section>
+</div>
+<div id="toast"></div>
+
+<script>
+/* ===== 音效（Web Audio，无外部文件） ===== */
+let AC=null,muted=false;
+function ac(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();}catch(e){}return AC;}
+function tone(f,d,t,v,dl){const c=ac();if(!c)return;const t0=c.currentTime+(dl||0);const o=c.createOscillator(),g=c.createGain();o.type=t||'sine';o.frequency.setValueAtTime(f,t0);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v||.18,t0+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+d+.02);}
+function slide(f1,f2,d,t,v){const c=ac();if(!c)return;const t0=c.currentTime;const o=c.createOscillator(),g=c.createGain();o.type=t||'sawtooth';o.frequency.setValueAtTime(f1,t0);o.frequency.exponentialRampToValueAtTime(f2,t0+d);g.gain.setValueAtTime(v||.14,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+d+.02);}
+function sfx(n){if(muted)return;try{
+ if(n==='tap')tone(520,.07,'square',.12);
+ else if(n==='sel')tone(660,.08,'triangle',.13);
+ else if(n==='pick')tone(740,.07,'triangle',.12);
+ else if(n==='drop')tone(420,.1,'sine',.14);
+ else if(n==='correct'){[523,659,784,1047].forEach((f,i)=>tone(f,.18,'triangle',.16,i*.07));}
+ else if(n==='wrong'){slide(200,120,.32,'sawtooth',.13);tone(160,.25,'square',.08,.02);}
+ else if(n==='coin'){tone(988,.08,'square',.14);tone(1319,.14,'square',.13,.07);}
+ else if(n==='whoosh')slide(700,180,.3,'sine',.1);
+ else if(n==='pop')tone(880,.1,'triangle',.16);
+ else if(n==='match'){tone(784,.1,'triangle',.15);tone(1047,.14,'triangle',.13,.06);}
+ else if(n==='complete'){[523,659,784,1047,1319].forEach((f,i)=>tone(f,.3,'triangle',.16,i*.09));tone(784,.5,'sine',.1,.2);}
+ else if(n==='boss'){[392,523,659,784,1047,1319].forEach((f,i)=>tone(f,.34,'triangle',.17,i*.1));}
+}catch(e){}}
+function toggleMute(){muted=!muted;document.getElementById('muteBtn').textContent=muted?'🔇':'🔊';if(!muted){ac();sfx('pop');}}
+document.addEventListener('pointerdown',e=>{ac();const b=e.target.closest('.btn');if(b){const r=document.createElement('span');r.className='ripple';const rc=b.getBoundingClientRect(),s=Math.max(rc.width,rc.height);r.style.width=r.style.height=s+'px';r.style.left=(e.clientX-rc.left-s/2)+'px';r.style.top=(e.clientY-rc.top-s/2)+'px';b.appendChild(r);setTimeout(()=>r.remove(),560);}},{passive:true});
+
+/* ===== 文案 ===== */
+const DICT={
+ zh:{unitName:'· Unit 1：走进辩论',introTitle:'Unit 1 · 走进辩论',introSub:'90 分钟现场课 → 10 关闯关。课前预习、课中伴随、课后巩固。',
+  objs:['增强英语流利度','批判性思考','学会上台演讲','变得更自信'],
+  start:'开始',check:'检查',cont:'继续',gotit:'明白了，再来一次',right:'🎯 答对啦！',wrong:'💡 再看看～',done:'完成',submit:'提交作业',next:'下一步',
+  rwXp:'经验值',rwGem:'宝石',doneBtn:'继续闯关 →',doneT:'这一关完成！',
+  tipLock:'先过前面的关卡，才能解锁这里哦 🔒',tipPlay:'播放录音（演示）▶︎',
+  modePre:'课前预习',modeIn:'课中',modePost:'课后',
+  micIdle:'点麦克风开始说，说完再点一次',micLive:'正在录音…',micDone:'录好啦！点下面继续',
+  rubric:['说完整句','站起来说','声音响亮'],
+  bucketPh:'点下面的卡片，分进上面的桶',selOf:'已选',pickFor:(n)=>`挑出 ${n} 个`,
+  beltsLbl:['慢速 · 白带','中速 · 黄带','快速 · 黑带'],beltTap:'点击录音',recing:'录音中…',
+  twTitle:'绕口令道场',twSub:'三条腰带：慢→中→快，每条录一遍，越说越溜！',clarity:'清晰度',
+  bossRetreat:'僵尸被你吓退了！🧟‍♂️💨',bossWeak:'再多给一个理由会更有说服力哦',
+  charPickSub:'选一个角色，用它的强项吓退僵尸',scaffoldLbl:'想一想：',
+  hwDue:'下周一前',hwStamp:'🏅 作业小能手',homeworkSub:'录一段并提交到班级讨论区',
+ },
+ en:{unitName:'· Unit 1: Welcome to Debate',introTitle:'Unit 1 · Welcome to Debate',introSub:'A 90-min live class → 10 levels. Pre-class, in-class, post-class.',
+  objs:['English fluency','Critical thinking','Presentation skills','More confidence'],
+  start:'START',check:'CHECK',cont:'CONTINUE',gotit:'GOT IT — RETRY',right:'🎯 Correct!',wrong:'💡 Take another look',done:'DONE',submit:'SUBMIT HOMEWORK',next:'NEXT',
+  rwXp:'XP',rwGem:'Gems',doneBtn:'Keep going →',doneT:'Level complete!',
+  tipLock:'Clear earlier levels to unlock this one 🔒',tipPlay:'Play recording (demo) ▶︎',
+  modePre:'Pre-class',modeIn:'In-class',modePost:'Post-class',
+  micIdle:'Tap the mic to start, tap again to stop',micLive:'Recording…',micDone:'Done! Tap continue',
+  rubric:['Full sentences','Stand up','Loud & clear'],
+  bucketPh:'Tap a card to drop it into a bucket above',selOf:'selected',pickFor:(n)=>`Pick ${n}`,
+  beltsLbl:['Slow · White','Medium · Yellow','Fast · Black'],beltTap:'Tap to record',recing:'Recording…',
+  twTitle:'Tongue Twister Dojo',twSub:'Three belts: slow→medium→fast. Record each — smoother every time!',clarity:'Clarity',
+  bossRetreat:'You scared the zombies away! 🧟‍♂️💨',bossWeak:'One more reason would be even more convincing',
+  charPickSub:'Pick a character and use its strength to scare the zombies',scaffoldLbl:'Think about:',
+  hwDue:'before next Monday',hwStamp:'🏅 Homework Hero',homeworkSub:'Record and submit to the class discussion',
+ }
+};
+let lang='zh',I=DICT.zh;
+
+/* ===== 状态 ===== */
+const state={gem:120,heart:5,streak:4};
+const PHASES=[{n:{zh:'热身',en:'Warm Up'},w:'w1'},{n:{zh:'什么是辩论',en:'What is Debate'},w:'w3'},{n:{zh:'搭建论点',en:'Build a Case'},w:'w2'},{n:{zh:'BOSS · 僵尸末日',en:'BOSS · Zombie Apocalypse'},w:'w4'},{n:{zh:'收尾 & 作业',en:'Wrap Up & Homework'},w:'w5'}];
+
+/* ===== 角色（僵尸） ===== */
+const CHARS=[
+ {id:'police',icon:'👮',nm:{zh:'警察',en:'Police Officer'},cs:{zh:'受过训练，能保护大家',en:'Trained to protect everyone'},scaffold:{zh:'你能制服它们吗？能组织大家撤离吗？',en:'Can you subdue them? Can you lead an escape?'},
+  pros:[{t:{zh:'我会擒拿，能制服僵尸',en:'I can subdue zombies'},good:true},{t:{zh:'我能指挥大家有序撤离',en:'I can lead an orderly escape'},good:true},{t:{zh:'我有对讲机能呼叫支援',en:'I can radio for backup'},good:true},{t:{zh:'因为我的制服很帅',en:'Because my uniform looks cool'},good:false}]},
+ {id:'teacher',icon:'👩‍🏫',nm:{zh:'老师',en:'Teacher'},cs:{zh:'会讲道理，能教育它们',en:'Can reason with and teach them'},scaffold:{zh:'你能跟它们讲道理吗？能组织学生互助吗？',en:'Can you reason with them? Organize the students?'},
+  pros:[{t:{zh:'我能跟僵尸讲道理',en:'I can reason with the zombies'},good:true},{t:{zh:'我能组织学生互相帮助',en:'I can organize students to help each other'},good:true},{t:{zh:'我能教它们辨别对错',en:'I can teach them right from wrong'},good:true},{t:{zh:'因为我嗓门特别大',en:'Because my voice is very loud'},good:false}]},
+ {id:'politician',icon:'🧑‍💼',nm:{zh:'政治家',en:'Politician'},cs:{zh:'善于谈判，能立规矩',en:'Good at negotiating and making rules'},scaffold:{zh:'你能和它们谈判吗？能立一条规矩吗？',en:'Can you negotiate? Can you make a rule?'},
+  pros:[{t:{zh:'我能和僵尸谈判达成协议',en:'I can negotiate a deal with them'},good:true},{t:{zh:'我能立规矩划出安全区',en:'I can set rules and a safe zone'},good:true},{t:{zh:'我能争取大家团结一致',en:'I can rally everyone together'},good:true},{t:{zh:'因为我认识很多人',en:'Because I know lots of people'},good:false}]},
+ {id:'kungfu',icon:'🥋',nm:{zh:'功夫高手',en:'Kung Fu Master'},cs:{zh:'身手了得，能击退它们',en:'Skilled fighter who can fend them off'},scaffold:{zh:'你能击退它们吗？能教大家防身吗？',en:'Can you fend them off? Teach self-defense?'},
+  pros:[{t:{zh:'我的功夫能击退僵尸',en:'My kung fu can fend off zombies'},good:true},{t:{zh:'我能教大家几招防身',en:'I can teach everyone self-defense'},good:true},{t:{zh:'我动作快能护住同伴',en:'I am fast and can protect others'},good:true},{t:{zh:'因为我的衣服好看',en:'Because my outfit looks nice'},good:false}]},
+];
+
+/* ===== 10 关 ===== */
+const A='choice',B='bucket',M='match',MS='multi',O='order',R='record',D='dojo',CP='charpick',TK='takeaway',HW='homework';
+function L(ph,icon,mode,title,xp,stages,opt){return Object.assign({ph,icon,mode,title,xp,stages},opt||{});}
+const U1=[
+ /* 1 绕口令道场 */
+ L(0,'🥋','pre',{zh:'绕口令道场',en:'Tongue Twister Dojo'},12,[
+  {kind:D,tag:{zh:'热身 · 发音',en:'Warm Up · Pronunciation'},title:{zh:'绕口令道场',en:'Tongue Twister Dojo'},sub:{zh:'三条腰带：慢→中→快，每条录一遍',en:'Three belts: slow→medium→fast — record each'},
+   twisters:['Betty Botter bought some butter.','Three thoughtful thieves thought through their tiring plan.'],
+   good:{zh:'三带全过，黑带到手！嘴皮子热好了 🔥',en:'All three belts — black belt! Mouth warmed up 🔥'}}]),
+ /* 2 两真一假 */
+ L(0,'🕵️','in',{zh:'两真一假',en:'Two Truths, One Lie'},10,[
+  {kind:A,tag:{zh:'破冰 · 找谎言',en:'Icebreaker · Spot the lie'},title:{zh:'小辩说了三句话，哪句是假的？',en:'Bibo says three things — which is the lie?'},sub:{zh:'仔细听，挑出那句假话',en:'Listen closely and spot the false one'},
+   opts:[{t:{zh:'我每天都练绕口令。',en:'I practice tongue twisters every day.'},ok:false},{t:{zh:'我有三只眼睛。',en:'I have three eyes.'},ok:true},{t:{zh:'我最喜欢讲道理。',en:'I love giving reasons.'},ok:false}],
+   good:{zh:'抓到了！找谎言也是在练批判性思考 🕵️',en:'Caught it! Spotting lies is critical thinking too 🕵️'},bad:{zh:'再想想：哪句明显不可能是真的？',en:'Which one is clearly impossible?'}},
+  {kind:R,tag:{zh:'轮到你 · 开口',en:'Your turn · Speak'},title:{zh:'录一段你自己的"两真一假"',en:'Record your own Two Truths, One Lie'},sub:{zh:'说三句关于你的话，其中一句是假的',en:'Say three things about you — one is false'},topic:{zh:'例如：我会游泳 / 我养了一只猫 / 我去过月球',en:'e.g. I can swim / I have a cat / I have been to the moon'},
+   good:{zh:'勇敢开口，自信 +1！课堂上让同学来猜 🙂',en:'You spoke up, confidence +1! Let classmates guess 🙂'}}]),
+ /* 3 这算辩论吗 */
+ L(1,'🤔','pre',{zh:'这算辩论吗？',en:'Is It a Debate?'},14,[
+  {kind:B,tag:{zh:'分类 · 辩论/演讲/讨论',en:'Sort · Debate/Presentation/Discussion'},title:{zh:'把每个情景分到正确的类别',en:'Sort each scene into the right type'},sub:{zh:'辩论=两队交锋分胜负；演讲=一人讲无人反对；讨论=各有看法不分输赢',en:'Debate=two teams clash; Presentation=one speaks, no opponent; Discussion=views differ, no winner'},
+   buckets:[{zh:'辩论',en:'Debate'},{zh:'演讲',en:'Presentation'},{zh:'讨论',en:'Discussion'}],
+   items:[{t:{zh:'两队就"该不该穿校服"正反交锋，分出胜负',en:'Two teams clash for/against school uniforms, with a winner'},b:0},
+     {t:{zh:'一个同学讲"为什么要回收"，没有人反对',en:'A student talks on "why recycle", no one opposes'},b:1},
+     {t:{zh:'几个朋友聊喜欢的电影，各有看法不分输赢',en:'Friends chat about favorite movies, no winner'},b:2},
+     {t:{zh:'正反两方轮流为"游戏利大于弊"辩论',en:'Two sides take turns debating "games do more good"'},b:0},
+     {t:{zh:'老师上台介绍暑假计划，台下只是听',en:'A teacher presents the summer plan, others just listen'},b:1},
+     {t:{zh:'小组讨论周末去哪玩，互相提建议',en:'A group discusses where to go this weekend'},b:2}],
+   good:{zh:'分得清清楚楚！辩论的关键就是"有对手、要分胜负"。',en:'Sorted! The key to a debate: there is an opponent and a winner.'},bad:{zh:'再想想"有没有对手、分不分胜负"。',en:'Think: is there an opponent? a winner?'}}]),
+ /* 4 认识选手 */
+ L(1,'⚖️','in',{zh:'认识选手',en:'Meet the Players'},12,[
+  {kind:M,tag:{zh:'配对 · 辩论术语',en:'Match · debate terms'},title:{zh:'把术语和它的意思配起来',en:'Match each term to its meaning'},sub:{zh:'点左边，再点右边',en:'Tap left, then right'},
+   pairs:[{l:{zh:'Motion',en:'Motion'},r:{zh:'辩题（讨论的话题）',en:'the topic of the debate'}},
+     {l:{zh:'Proposition',en:'Proposition'},r:{zh:'正方（支持辩题）',en:'team that supports it'}},
+     {l:{zh:'Opposition',en:'Opposition'},r:{zh:'反方（反对辩题）',en:'team that is against it'}},
+     {l:{zh:'Back & forth',en:'Back & forth'},r:{zh:'轮流发言（正方先）',en:'speakers alternate (Pro first)'}}],
+   good:{zh:'全配对！正方先开口，然后两队轮流来。',en:'All matched! Proposition starts, then teams alternate.'}}]),
+ /* 5 利弊分拣 */
+ L(2,'⚖️','in',{zh:'利弊分拣',en:'Pros & Cons Sorter'},14,[
+  {kind:B,tag:{zh:'分拣 · 利与弊',en:'Sort · pros & cons'},title:{zh:'辩题：我们应该多做户外运动',en:'Motion: We should play outdoor sports'},sub:{zh:'把每条分进 利(Pros) 或 弊(Cons)',en:'Sort each into Pros or Cons'},
+   buckets:[{zh:'利 Pros',en:'Pros'},{zh:'弊 Cons',en:'Cons'}],
+   items:[{t:{zh:'对学生的健康有好处',en:'Healthy for students'},b:0},{t:{zh:'有点危险',en:'Can be dangerous'},b:1},
+     {t:{zh:'能教会团队合作',en:'Teaches teamwork'},b:0},{t:{zh:'需要大人看护',en:'Needs adult supervision'},b:1},
+     {t:{zh:'离开书本能减轻压力',en:'Time away from study reduces stress'},b:0},{t:{zh:'有伤病或残障的同学难参与',en:'Injured/disabled students may not join'},b:1}],
+   good:{zh:'分拣完成！找出 2–4 条利与弊，是搭建论点的第一步。',en:'Sorted! Finding 2–4 pros and cons is the first step of an argument.'},bad:{zh:'再想想这条是"好处"还是"坏处"。',en:'Is this a benefit or a harm?'}}]),
+ /* 6 选出最强 */
+ L(2,'💪','post',{zh:'选出最强',en:'Pick Your Strongest'},12,[
+  {kind:MS,tag:{zh:'多选 · 挑 2–4 个',en:'Multi-select · pick 2–4'},title:{zh:'为"我们应该多运动"挑出最强的理由',en:'Pick the strongest reasons for "We should exercise more"'},sub:{zh:'选 2–4 个最有力的（避开空话和重复）',en:'Choose 2–4 strong ones (skip empty/duplicate)'},
+   min:2,max:4,
+   opts:[{t:{zh:'运动让身体更健康',en:'Exercise makes us healthier'},good:true},{t:{zh:'运动能减轻压力',en:'Exercise reduces stress'},good:true},
+     {t:{zh:'运动教会团队合作',en:'Exercise teaches teamwork'},good:true},{t:{zh:'因为我就是喜欢',en:'Because I just like it'},good:false},
+     {t:{zh:'运动很健康（同上重复）',en:'Exercise is healthy (a repeat)'},good:false},{t:{zh:'运动后注意力更集中',en:'We focus better after exercise'},good:true}],
+   good:{zh:'选得准！2–4 个具体、不重复的强理由最有说服力。',en:'Sharp! 2–4 specific, non-repeating reasons are most convincing.'},bad:{zh:'避开"我就喜欢"这类空话和重复项，选 2–4 个具体理由。',en:'Skip empty/duplicate ones; pick 2–4 specific reasons.'}}]),
+ /* 7 Why 追问链 */
+ L(2,'🔗','post',{zh:'Why 追问链',en:'The Why Chain'},14,[
+  {kind:O,tag:{zh:'追问 · 把理由说透',en:'Ask why · go deeper'},title:{zh:'按顺序排出完整的"追问链"',en:'Order the full "why chain"'},sub:{zh:'观点 → 因为… → 进而…（用完整句）',en:'Point → because… → which… (full sentences)'},
+   chips:[{role:{zh:'② 因为',en:'② because'},t:'because it involves physical activity,',order:1},
+     {role:{zh:'① 观点',en:'① Point'},t:'Sports are healthy',order:0},
+     {role:{zh:'③ 进而',en:'③ which'},t:'which increases blood circulation.',order:2}],
+   good:{zh:'追问到位！多问一句"为什么"，理由就立起来了。',en:'Nice chain! One more "why" makes the reason solid.'},bad:{zh:'先亮观点，再用 because 给理由，最后用 which 说结果。',en:'Point first, then because-reason, then which-result.'}}]),
+ /* 8 僵尸 Boss */
+ L(3,'🧟','in',{zh:'僵尸末日',en:'Zombie Apocalypse'},40,[
+  {kind:CP,tag:{zh:'BOSS · 选角色',en:'BOSS · choose a hero'},title:{zh:'魔法之地被僵尸袭击了！',en:'Zombies attack the magical land!'},sub:{zh:'选一个角色，用它的强项吓退僵尸',en:'Pick a character and use its strength'}},
+  {kind:MS,tag:{zh:'BOSS · 你的理由',en:'BOSS · your reasons'},title:{zh:'用你的强项给出至少 2 个理由',en:'Give at least 2 reasons from your strength'},sub:{zh:'',en:''},min:2,max:3,dynamic:true,
+   good:{zh:'两个有力的理由，足够吓退它们了！',en:'Two strong reasons — enough to scare them!'},bad:{zh:'至少选 2 个跟你角色强项相关的理由（避开无关项）。',en:'Pick at least 2 reasons tied to your strength.'}},
+  {kind:R,tag:{zh:'BOSS · 开口演讲',en:'BOSS · give your speech'},title:{zh:'录一段 1–1.5 分钟的演讲',en:'Record a 1–1.5 min speech'},sub:{zh:'用完整句、站起来、声音响亮，把理由讲出来',en:'Full sentences, stand up, speak loud — say your reasons'},topic:{zh:'对僵尸大声说：我能吓退你们，因为……（说出 2 个理由）',en:'Tell the zombies loudly: I can scare you off, because… (two reasons)'},
+   good:{zh:'演讲完成！',en:'Speech done!'}}],{boss:true}),
+ /* 9 今日收获 */
+ L(4,'💡','in',{zh:'今日收获',en:'Takeaway'},8,[
+  {kind:TK,tag:{zh:'回顾 · 一句话',en:'Reflect · one line'},title:{zh:'今天你最大的收获是？',en:'Your biggest takeaway today?'},sub:{zh:'选一条，存进你的学习日记',en:'Pick one — saved to your learning journal'},
+   chips:[{zh:'辩论是两队的正反交锋',en:'A debate is two teams clashing'},{zh:'每个观点都要问"为什么"',en:'Always ask "why" for each point'},{zh:'发言要给 2–4 个理由',en:'Give 2–4 reasons when you speak'},{zh:'要说完整句、站起来、声音响亮',en:'Full sentences, stand up, speak loud'}],
+   good:{zh:'记下来了！这就是今天的金句 ✨',en:'Noted! That is today\u2019s golden line ✨'}}]),
+ /* 10 作业任务 */
+ L(4,'📒','post',{zh:'作业任务',en:'Homework Quest'},30,[
+  {kind:HW,tag:{zh:'作业 · 课后提交',en:'Homework · submit after class'},title:{zh:'录一段演讲并提交',en:'Record a speech and submit'},sub:{zh:'提交到班级讨论区（Zoho），下节课前完成',en:'Submit to the class discussion (Zoho) before next class'},
+   prompt:{zh:'题目：我们应该多运动吗？用 2 个 pro + 完整句，1 分钟。',en:'Topic: Should we exercise more? Use 2 pros + full sentences, 1 min.'},
+   good:{zh:'作业已提交！按时完成，连胜保住 🔥',en:'Submitted! On time — streak kept 🔥'}}],{homework:true}),
+];
+
+let cleared=new Array(U1.length).fill(false);
+let starsOf=new Array(U1.length).fill(0);
+function curIndex(){for(let i=0;i<U1.length;i++)if(!cleared[i])return i;return -1;}
+
+/* ===== 工具 ===== */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function animateCount(el,to){const from=parseInt(el.textContent.replace(/[^\d]/g,''))||0;const pre=/^\+/.test(el.textContent)?'+':'';const t0=performance.now(),d=700;(function s(t){const k=Math.min(1,(t-t0)/d);el.textContent=pre+Math.round(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(s);})(t0);}
+function confetti(){const c=['#ff6b5e','#1fb9a6','#ffc94d','#7c6bff','#2bbf6a'];for(let i=0;i<54;i++){const d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.background=c[i%5];d.style.width=(7+Math.random()*7)+'px';d.style.animationDuration=(1.7+Math.random()*1.5)+'s';d.style.animationDelay=(Math.random()*.3)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3600);}}
+function sparkBurst(){const b=document.getElementById('qbody');const e=['✨','⭐','🌟','💫'];for(let i=0;i<7;i++){const s=document.createElement('div');s.className='spark';s.textContent=e[i%4];s.style.left=(20+Math.random()*60)+'%';s.style.top=(20+Math.random()*50)+'%';b.appendChild(s);setTimeout(()=>s.remove(),850);}}
+function sparkAt(el){const r=el.getBoundingClientRect(),bb=document.getElementById('qbody').getBoundingClientRect();const s=document.createElement('div');s.className='spark';s.textContent='✨';s.style.left=(r.left-bb.left+r.width/2)+'px';s.style.top=(r.top-bb.top)+'px';document.getElementById('qbody').appendChild(s);setTimeout(()=>s.remove(),850);}
+
+/* ===== 地图 ===== */
+function renderMap(){
+ document.getElementById('obj').innerHTML=I.objs.map(o=>`<span>✓ ${o}</span>`).join('');
+ const map=document.getElementById('map');map.innerHTML='';let lastPh=-1;
+ U1.forEach((les,i)=>{
+  if(les.ph!==lastPh){lastPh=les.ph;const ph=PHASES[les.ph];const ban=document.createElement('div');ban.className='banner '+ph.w;ban.innerHTML=`<div><div class="n">${I['modePre']?'Phase '+(les.ph+1):''}</div><h3>${ph.n[lang]}</h3></div>`;map.appendChild(ban);const p=document.createElement('div');p.className='path';p.id='path';map.appendChild(p);}
+  const path=map.lastChild;
+  const cur=i===curIndex();const st=cleared[i]?'done':cur?'curr':'lock';
+  const row=document.createElement('div');row.className='node-row';
+  const off=Math.round(Math.sin(i*0.95)*52);
+  const b=document.createElement('button');b.className='node '+st+(les.boss?' boss':'');b.style.marginLeft=off+'px';b.dataset.start=I.start;
+  const stars=cleared[i]?`<div class="stars">${'⭐'.repeat(starsOf[i])}${'☆'.repeat(3-starsOf[i])}</div>`:'';
+  b.innerHTML=`<div class="top">${les.icon}</div>${stars}`;
+  if(cleared[i]||cur)b.onclick=()=>{sfx('tap');openLesson(i);};else b.onclick=()=>{sfx('wrong');toast(I.tipLock);};
+  const cap=document.createElement('div');cap.className='cap';cap.innerHTML=`<b>${les.title[lang]}</b><span class="mode ${les.mode}">${I['mode'+les.mode[0].toUpperCase()+les.mode.slice(1)]}</span>`;
+  row.appendChild(b);row.appendChild(cap);path.appendChild(row);
+ });
+}
+
+/* ===== 关卡运行 ===== */
+let curIdx=-1,si=0,lessonHeart=5,work={},lessonChar=null;
+function openLesson(i){curIdx=i;si=0;lessonChar=null;lessonHeart=state.heart;document.getElementById('lHeart').textContent=lessonHeart;sfx('whoosh');document.getElementById('lessonPage').classList.add('show');renderStage();}
+function quitLesson(){sfx('tap');document.getElementById('lessonPage').classList.remove('show');}
+function lesson(){return U1[curIdx];}
+function stage(){return lesson().stages[si];}
+function setProgress(){document.getElementById('lpbar').style.width=(si/lesson().stages.length*100)+'%';}
+
+function renderStage(){
+ setProgress();work={picked:[],pool:[],buckets:{},multiSel:[],matchSel:null,matchDone:0,belts:[false,false,false],beltScore:[0,0,0],char:null,recorded:false,tkSel:null};
+ document.getElementById('feedback').className='feedback';document.getElementById('lfoot').style.display='block';
+ const s=stage(),body=document.getElementById('qbody');const cb=document.getElementById('checkBtn');cb.disabled=true;cb.textContent=I.check;
+ let html=`<div class="qtag">${s.tag[lang]}</div><div class="qtitle">${s.title[lang]}</div>`+((s.sub&&s.sub[lang])?`<div class="qsub">${s.sub[lang]}</div>`:'<div style="height:8px"></div>');
+
+ if(s.kind===A){const k=['A','B','C','D'];s.opts.forEach((o,i)=>html+=`<button class="opt" data-i="${i}" onclick="pickOpt(${i})"><span class="k">${k[i]}</span><span>${o.t[lang]}</span></button>`);cb.textContent=I.check;}
+ else if(s.kind===B){html+=`<div class="buckets">${s.buckets.map((bk,i)=>`<div class="bucket b${i}" id="bk${i}"><div class="bh">${bk[lang]}</div></div>`).join('')}</div><div class="cards" id="cards"></div>`;cb.textContent=I.check;}
+ else if(s.kind===MS){let opts=s.opts;if(s.dynamic){const c=CHARS.find(x=>x.id===lessonChar);opts=work._dynOpts=(c?c.pros:(s.opts||[]));}html+=`<div class="selcount" id="selcount"></div>`+opts.map((o,i)=>`<button class="opt multi" data-i="${i}" onclick="pickMulti(${i})"><span class="k">${i+1}</span><span>${o.t[lang]}</span></button>`).join('');cb.textContent=I.check;}
+ else if(s.kind===M){html+=`<div class="match"><div class="mcol" id="mL"></div><div class="mcol" id="mR"></div></div>`;}
+ else if(s.kind===O){html+=`<div class="builder empty" id="builder" data-ph="${I.bucketPh}"></div><div class="bank" id="bank"></div>`;cb.textContent=I.check;}
+ else if(s.kind===R){html+=`<div class="rec"><div class="topic"><small>${lang==='zh'?'题目':'TOPIC'}</small>${s.topic[lang]}</div><div class="rubric">${I.rubric.map(r=>`<span>✓ ${r}</span>`).join('')}</div><button class="mic" id="mic" onclick="toggleRec()">🎤</button><div class="timer" id="timer">00:00</div><div class="rec-hint" id="recHint">${I.micIdle}</div></div>`;cb.textContent=I.done;}
+ else if(s.kind===D){html+=`<div class="tw"><small>TWISTER 1</small>${s.twisters[0]}</div><div class="tw"><small>TWISTER 2</small>${s.twisters[1]}</div><div class="belts" id="belts"></div>`;cb.textContent=I.done;}
+ else if(s.kind===CP){html+=`<div class="chars" id="chars"></div>`;cb.textContent=I.next;}
+ else if(s.kind===TK){html+=`<div class="cards" id="tkchips"></div>`;cb.textContent=I.done;}
+ else if(s.kind===HW){html+=`<div class="hwcard"><span class="due">⏰ ${I.hwDue}</span><h4>${I.homeworkSub}</h4><p>${s.prompt[lang]}</p></div><div class="rec"><button class="mic" id="mic" onclick="toggleRec()">🎤</button><div class="timer" id="timer">00:00</div><div class="rec-hint" id="recHint">${I.micIdle}</div></div>`;cb.textContent=I.submit;}
+
+ body.innerHTML=html;body.scrollTop=0;
+ if(s.kind===B)buildCards(s);
+ if(s.kind===M)renderMatch(s);
+ if(s.kind===O){work.pool=s.chips.map(c=>({role:c.role[lang],txt:c.t,order:c.order}));buildBank();}
+ if(s.kind===D)buildBelts();
+ if(s.kind===CP)buildChars(s);
+ if(s.kind===TK)buildTk(s);
+ if(s.kind===MS)updateSelCount();
+}
+
+/* —— 选择题 —— */
+function pickOpt(i){sfx('sel');document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel',+o.dataset.i===i));document.getElementById('checkBtn').disabled=false;work.opt=i;}
+/* —— 多选 —— */
+function pickMulti(i){sfx('sel');const idx=work.multiSel.indexOf(i);if(idx<0)work.multiSel.push(i);else work.multiSel.splice(idx,1);document.querySelector(`.opt[data-i="${i}"]`).classList.toggle('sel');updateSelCount();}
+function updateSelCount(){const s=stage();const el=document.getElementById('selcount');if(el)el.textContent=`${I.selOf}: ${work.multiSel.length} / ${s.max}`;document.getElementById('checkBtn').disabled=!(work.multiSel.length>=s.min&&work.multiSel.length<=s.max);}
+/* —— 分拣桶 —— */
+function buildCards(s){const c=document.getElementById('cards');const order=shuffle(s.items.map((_,i)=>i));order.forEach(i=>{const it=s.items[i];const e=document.createElement('button');e.className='scard';e.dataset.i=i;e.innerHTML=`<span>${it.t[lang]}</span><span class="pickhint">${s.buckets.map(b=>b[lang]).join(' / ')}</span>`;e.onclick=()=>cycleBucket(i,e,s);c.appendChild(e);});}
+function cycleBucket(i,el,s){sfx('drop');const cur=work.buckets[i];let nb=(cur==null)?0:cur+1;if(nb>=s.buckets.length){delete work.buckets[i];document.querySelectorAll(`#bk0 .drop,#bk1 .drop,#bk2 .drop`).forEach(d=>{if(+d.dataset.i===i)d.remove();});el.classList.remove('used');checkBucketReady(s);return;}
+ work.buckets[i]=nb;document.querySelectorAll('.bucket .drop').forEach(d=>{if(+d.dataset.i===i)d.remove();});
+ const bk=document.getElementById('bk'+nb);const d=document.createElement('div');d.className='drop';d.dataset.i=i;d.textContent=s.items[i].t[lang];d.onclick=()=>cycleBucket(i,el,s);bk.appendChild(d);el.classList.add('used');checkBucketReady(s);}
+function checkBucketReady(s){document.getElementById('checkBtn').disabled=Object.keys(work.buckets).length!==s.items.length;}
+/* —— 配对 —— */
+function renderMatch(s){const L=document.getElementById('mL'),Rr=document.getElementById('mR');const left=s.pairs.map((p,i)=>({txt:p.l[lang],i}));const right=shuffle(s.pairs.map((p,i)=>({txt:p.r[lang],i})));
+ left.forEach(o=>{const e=document.createElement('button');e.className='mitem';e.textContent=o.txt;e.dataset.i=o.i;e.dataset.s='L';e.onclick=()=>matchTap(e,'L',o.i,s);L.appendChild(e);});
+ right.forEach(o=>{const e=document.createElement('button');e.className='mitem';e.textContent=o.txt;e.dataset.i=o.i;e.dataset.s='R';e.onclick=()=>matchTap(e,'R',o.i,s);Rr.appendChild(e);});}
+function matchTap(el,side,i,s){sfx('sel');if(!work.matchSel){work.matchSel={el,side,i};document.querySelectorAll('.mitem.sel').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');return;}
+ if(work.matchSel.side===side){document.querySelectorAll('.mitem.sel').forEach(x=>x.classList.remove('sel'));work.matchSel={el,side,i};el.classList.add('sel');return;}
+ if(work.matchSel.i===i){work.matchSel.el.classList.remove('sel');work.matchSel.el.classList.add('done');el.classList.add('done');work.matchSel=null;work.matchDone++;sfx('match');sparkAt(el);if(work.matchDone===s.pairs.length){setTimeout(()=>showFeedback(true),350);}}
+ else{sfx('wrong');el.classList.add('bad');const a=work.matchSel.el;a.classList.add('bad');setTimeout(()=>{el.classList.remove('bad','sel');a.classList.remove('bad','sel');},400);work.matchSel=null;}}
+/* —— 排序 —— */
+function buildBank(){const bank=document.getElementById('bank');shuffle(work.pool.map((_,i)=>i)).forEach(pi=>{const it=work.pool[pi];const e=document.createElement('button');e.className='chip';e.dataset.pi=pi;e.innerHTML=`<span class="role">${it.role}</span>${it.txt}`;e.onclick=()=>pickChip(pi,e);bank.appendChild(e);});}
+function pickChip(pi,bankEl){sfx('pick');work.picked.push(pi);bankEl.classList.add('used');const it=work.pool[pi];const b=document.getElementById('builder');b.classList.remove('empty');const e=document.createElement('button');e.className='chip slot';e.innerHTML=`<span class="role">${it.role}</span>${it.txt}`;e.onclick=()=>{sfx('tap');work.picked=work.picked.filter(x=>x!==pi);bankEl.classList.remove('used');e.remove();if(!work.picked.length)b.classList.add('empty');document.getElementById('checkBtn').disabled=work.picked.length!==work.pool.length;};b.appendChild(e);document.getElementById('checkBtn').disabled=work.picked.length!==work.pool.length;}
+/* —— 录音 —— */
+let recTimer=null,recSec=0;
+function toggleRec(){const mic=document.getElementById('mic');if(!recTimer){sfx('pop');mic.classList.add('live');mic.textContent='⏹';document.getElementById('recHint').textContent=I.micLive;recSec=0;recTimer=setInterval(()=>{recSec++;document.getElementById('timer').textContent='00:'+String(recSec).padStart(2,'0');},1000);}else{clearInterval(recTimer);recTimer=null;mic.classList.remove('live');mic.textContent='🎤';document.getElementById('recHint').textContent=I.micDone;work.recorded=true;document.getElementById('checkBtn').disabled=false;}}
+/* —— 绕口令道场 —— */
+function buildBelts(){const host=document.getElementById('belts');host.innerHTML='';const ic=['🤍','💛','🖤'];I.beltsLbl.forEach((lbl,i)=>{const e=document.createElement('div');e.className='belt'+(work.belts[i]?' done':'');e.id='belt'+i;e.innerHTML=`<div class="bi">${ic[i]}</div><div class="bn">${lbl}</div><div class="meter"><i id="bm${i}"></i></div><div class="sc" id="bs${i}">${work.belts[i]?I.clarity+' '+work.beltScore[i]:''}</div>`;e.onclick=()=>recBelt(i);host.appendChild(e);});}
+function recBelt(i){if(work.belts[i]||work._belting!=null)return;work._belting=i;sfx('pop');const e=document.getElementById('belt'+i);e.classList.add('rec');document.getElementById('bs'+i).textContent=I.recing;
+ setTimeout(()=>{e.classList.remove('rec');e.classList.add('done');work.belts[i]=true;const sc=72+Math.floor(Math.random()*26);work.beltScore[i]=sc;document.getElementById('bm'+i).style.width=sc+'%';document.getElementById('bs'+i).textContent=I.clarity+' '+sc;sfx('coin');work._belting=null;if(work.belts.every(Boolean))document.getElementById('checkBtn').disabled=false;},1500);}
+/* —— 角色 —— */
+function buildChars(s){const host=document.getElementById('chars');CHARS.forEach(c=>{const e=document.createElement('button');e.className='char';e.dataset.id=c.id;e.innerHTML=`<div class="ci">${c.icon}</div><div class="cn">${c.nm[lang]}</div><div class="cs">${c.cs[lang]}</div>`;e.onclick=()=>{sfx('pick');lessonChar=c.id;work.char=c.id;document.querySelectorAll('.char').forEach(x=>x.classList.toggle('sel',x.dataset.id===c.id));document.getElementById('checkBtn').disabled=false;};host.appendChild(e);});}
+/* —— 收获 —— */
+function buildTk(s){const host=document.getElementById('tkchips');s.chips.forEach((c,i)=>{const e=document.createElement('button');e.className='scard';e.style.borderBottomWidth='4px';e.innerHTML=`<span>${c[lang]}</span>`;e.onclick=()=>{sfx('sel');work.tkSel=i;document.querySelectorAll('#tkchips .scard').forEach(x=>x.classList.remove('sel'));e.classList.add('sel');e.style.borderColor='var(--teal)';document.querySelectorAll('#tkchips .scard').forEach(x=>{if(x!==e)x.style.borderColor='';});document.getElementById('checkBtn').disabled=false;};host.appendChild(e);});}
+
+/* ===== 判定 ===== */
+function checkAnswer(){const s=stage();let correct=true;
+ if(s.kind===A){correct=s.opts[work.opt].ok;document.querySelectorAll('.opt').forEach(o=>{const oo=s.opts[+o.dataset.i];if(oo.ok)o.classList.add('ok');else if(+o.dataset.i===work.opt)o.classList.add('no');o.onclick=null;});}
+ else if(s.kind===B){correct=s.items.every((it,i)=>work.buckets[i]===it.b);}
+ else if(s.kind===MS){const opts=s.dynamic?work._dynOpts:s.opts;correct=work.multiSel.length>=s.min&&work.multiSel.length<=s.max&&work.multiSel.every(i=>opts[i].good);}
+ else if(s.kind===O){correct=work.picked.every((pi,idx)=>work.pool[pi].order===idx);}
+ else if(s.kind===R||s.kind===HW){correct=true;}
+ else if(s.kind===D){correct=true;}
+ showFeedback(correct);
+}
+function showFeedback(correct){const s=stage();
+ if(correct){sfx('correct');sparkBurst();}else{sfx('wrong');lessonHeart=Math.max(0,lessonHeart-1);const hb=document.getElementById('lheartBox');document.getElementById('lHeart').textContent=lessonHeart;hb.classList.remove('lose');void hb.offsetWidth;hb.classList.add('lose');}
+ document.getElementById('lfoot').style.display='none';
+ const fb=document.getElementById('feedback');fb.className='feedback show '+(correct?'good':'bad');
+ document.getElementById('fbHead').innerHTML=correct?I.right:I.wrong;
+ document.getElementById('fbMsg').textContent=correct?(s.good?s.good[lang]:''):(s.bad?s.bad[lang]:'');
+ const btn=document.getElementById('fbBtn');btn.className='btn '+(correct?'btn-teal':'btn-coral');btn.textContent=correct?I.cont:I.gotit;
+ work._ok=correct;
+}
+function afterFeedback(){sfx('tap');if(!work._ok){document.getElementById('feedback').className='feedback';document.getElementById('lfoot').style.display='block';renderStage();return;}nextStage();}
+function nextStage(){si++;recTimer&&clearInterval(recTimer);recTimer=null;if(si<lesson().stages.length)renderStage();else showDone();}
+
+/* charpick 的“下一步”直接推进（无反馈）；配对靠自身完成，无检查按钮 */
+const _origCheck=checkAnswer;
+checkAnswer=function(){const s=stage();if(s.kind===CP){sfx('whoosh');si++;renderStage();return;}if(s.kind===M){return;}_origCheck();};
+
+/* ===== 完成结算 ===== */
+function showDone(){document.getElementById('lpbar').style.width='100%';
+ const les=lesson();const baseXp=les.xp,gainXp=baseXp+(les.boss?lessonHeart*2:0),gainGem=Math.round(gainXp*0.6);
+ if(!cleared[curIdx]){cleared[curIdx]=true;starsOf[curIdx]=Math.max(1,3-(5-lessonHeart));}
+ state.gem+=gainGem;state.streak+= (les.homework?1:0);
+ document.getElementById('doneEm').textContent=les.boss?'🏆':les.homework?'📒':'🎉';
+ document.getElementById('doneTitle').textContent=les.boss?(lang==='zh'?'你击退了僵尸！':'You beat the zombies!'):I.doneT;
+ document.getElementById('doneSub').textContent=les.title[lang];
+ const cv=document.getElementById('cv'),sb=document.getElementById('stampBox');cv.style.display='none';sb.innerHTML='';
+ if(les.boss){cv.style.display='block';document.getElementById('cvl').textContent=(lang==='zh'?'说服力 · Convince-o-meter':'Convince-o-meter');const meter=78+lessonHeart*4;setTimeout(()=>document.getElementById('cvFill').style.width=Math.min(100,meter)+'%',200);document.getElementById('cvMsg').textContent=I.bossRetreat;}
+ if(les.homework){sb.innerHTML=`<div class="stamp">${I.hwStamp}</div>`;}
+ const rx=document.getElementById('rwXp'),rg=document.getElementById('rwGem');rx.textContent='+0';rg.textContent='+0';
+ document.getElementById('lessonPage').classList.remove('show');document.getElementById('donePage').classList.add('show');
+ sfx(les.boss?'boss':'complete');confetti();
+ setTimeout(()=>{animateCount(rx,gainXp);animateCount(rg,gainGem);sfx('coin');},250);
+ syncHUD();
+}
+function finishDone(){sfx('whoosh');document.getElementById('donePage').classList.remove('show');renderMap();setTimeout(()=>{const cur=document.querySelector('.node.curr');if(cur){cur.classList.add('justpop');sfx('pop');}},120);
+ const left=U1.length-cleared.filter(Boolean).length;
+ if(left===0)toast(lang==='zh'?'🎉 恭喜！Unit 1 全部通关！':'🎉 Unit 1 complete!');
+ else toast((lang==='zh'?'已通关 ':'Cleared ')+cleared.filter(Boolean).length+'/'+U1.length);
+ syncHUD();}
+
+/* ===== HUD / 语言 ===== */
+function syncHUD(){document.getElementById('hGem').textContent=state.gem;document.getElementById('hHeart').textContent=state.heart;document.getElementById('hStreak').textContent=state.streak;document.getElementById('hProg').textContent=cleared.filter(Boolean).length+'/'+U1.length;}
+function setLang(l){lang=l;I=DICT[l];document.documentElement.lang=l==='zh'?'zh-CN':'en';sfx('sel');document.getElementById('langZh').classList.toggle('on',l==='zh');document.getElementById('langEn').classList.toggle('on',l==='en');document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(I[k]!=null)el.textContent=I[k];});renderMap();if(document.getElementById('lessonPage').classList.contains('show'))renderStage();}
+let tT;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('show'),2800);}
+
+/* init */
+renderMap();syncHUD();
+</script>
+</body>
+</html>
